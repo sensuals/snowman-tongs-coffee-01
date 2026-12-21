@@ -37,6 +37,8 @@ def jpeg_size(data):
 def main():
     with open(ASSET, "rb") as handle:
         data = handle.read()
+    if not data:
+        raise ValueError("asset is empty")
     if len(data) > MAX_BYTES:
         raise ValueError(f"asset is {len(data)} bytes, over the 1 MiB gate")
     if data[-2:] != b"\xff\xd9":
